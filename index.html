@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masjidul Nasrii</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #e9ecef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            transition: 0.5s;
+        }
+        h1 { color: #1b5e20; margin-bottom: 10px; }
+        .message { font-size: 1.2em; color: #333; margin-bottom: 20px; }
+        
+        /* Button Style */
+        .btn-box {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s ease;
+        }
+        .btn-yes { background-color: #2e7d32; color: white; }
+        .btn-yes:hover { background-color: #1b5e20; transform: scale(1.05); }
+        
+        .btn-no { background-color: #d32f2f; color: white; }
+        .btn-no:hover { background-color: #b71c1c; }
+
+        /* Fuula Account-fii qophaaye */
+        #account-page {
+            display: none; /* Jalqaba ni dhokata */
+            text-align: left;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        .bank-card {
+            background: #f1f8e9;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 5px solid #2e7d32;
+            border-radius: 5px;
+        }
+        .bank-name { font-weight: bold; color: #1b5e20; display: block; }
+        .acc-no { font-size: 1.2em; letter-spacing: 1px; color: #333; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="welcome-page">
+        <h1>Masjidul Nasrii</h1>
+        <p class="message"><strong>Baga Nagayaan gara Keeyrii Hojjachuutti dhufte!</strong></p>
+        <p>Keeyrii hojjachuu ni barbaaddaa?</p>
+
+        <div class="btn-box">
+            <button class="btn-yes" onclick="goToAccount()">EEYYEE</button>
+            <button class="btn-no" onclick="goAway()">LAKKII</button>
+        </div>
+    </div>
+
+    <div class="container" id="account-page">
+        <h2 style="text-align:center; color: #1b5e20;">Lakkofsa Herregaa</h2>
+        <p style="text-align:center;">Deeggarsa keessaniif baay'ee galatoomaa!</p>
+        
+        <div class="bank-card">
+            <span class="bank-name">COMMERCIAL BANK OF ETHIOPIA</span>
+            <span class="acc-no">10003****1687</span>
+        </div>
+
+        <div class="bank-card">
+            <span class="bank-name">COOPERATIVE BANK OF OROMIA</span>
+            <span class="acc-no">1037500****1910</span>
+        </div>
+
+        <div class="bank-card">
+            <span class="bank-name">HIJRA BANK</span>
+            <span class="acc-no">102349****3399</span>
+        </div>
+
+        <div style="margin-top: 25px; text-align: center;">
+            <button class="btn-no" onclick="goBack()" style="padding: 10px 20px; font-size: 0.9em;">Duubatti deebi'i</button>
+        </div>
+    </div>
+
+    <script>
+        function goToAccount() {
+            // Fuula jalqabaa ni dhoksina
+            document.getElementById('welcome-page').style.display = 'none';
+            // Fuula account-fii ni argisiifna
+            document.getElementById('account-page').style.display = 'block';
+        }
+
+        function goBack() {
+            // Gara duubatti deebi'uuf
+            document.getElementById('account-page').style.display = 'none';
+            document.getElementById('welcome-page').style.display = 'block';
+        }
+
+        function goAway() {
+            alert("Galatoomaa! Karra keeyrii biraatiin walitti deebina.");
+        }
+    </script>
+
+</body>
+</html>
